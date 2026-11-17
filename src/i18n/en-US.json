@@ -1,0 +1,16 @@
+{
+  "meta.title": "Carousel",
+  "meta.description": "Image carousel with autoplay, loop, indicators, arrows, hover pause and keyboard navigation; respects reduced motion.",
+  "props.items": "Carousel items.",
+  "props.index": "Current index.",
+  "props.autoplay": "Whether to autoplay.",
+  "props.interval": "Autoplay interval in milliseconds.",
+  "props.loop": "Whether to loop.",
+  "props.indicators": "Indicator type.",
+  "props.arrows": "Whether to show arrows.",
+  "props.pauseOnHover": "Whether hovering pauses autoplay.",
+  "events.update:index": "Emitted when the index changes.",
+  "events.change": "Emitted when the index changes.",
+  "slots.item": "Custom item.",
+  "examples.BasicDemo": "Carousel with autoplay"
+}
