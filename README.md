@@ -1,22 +1,19 @@
 # UCarousel 轮播
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-carousel/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 图片轮播：自动播放、循环、指示器、箭头、悬停暂停与键盘切换，尊重减少动画偏好。
 
 - 分类：数据展示
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-carousel
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-carousel/style.css';
 ```
 
 ## 使用
@@ -46,6 +43,10 @@ const items = [
 </style>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
@@ -70,10 +71,24 @@ const items = [
 
 ### 插槽
 
-| 插槽   | 说明           |
-| ------ | -------------- |
-| `item` | 自定义轮播项。 |
+| 插槽   | 参数                                    | 说明           |
+| ------ | --------------------------------------- | -------------- |
+| `item` | `item: CarouselItem`<br>`index: number` | 自定义轮播项。 |
 
-## 示例
+### 类型定义
 
-- `BasicDemo.vue`：基础用法
+#### `CarouselItem`
+
+轮播项：图片地址或带替代文本的对象。
+
+```ts
+string | { src: string; alt?: string }
+```
+
+#### `CarouselIndicators`
+
+指示器形态。
+
+```ts
+'point' | 'number' | 'none';
+```

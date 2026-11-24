@@ -1,22 +1,19 @@
 # UCarousel Carousel
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-carousel/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Image carousel with autoplay, loop, indicators, arrows, hover pause and keyboard navigation; respects reduced motion.
 
 - Category：Data Display
 - Since：0.1.0
+- Repository：[UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-carousel
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-carousel/style.css';
 ```
 
 ## Usage
@@ -46,6 +43,10 @@ const items = [
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Carousel with autoplay
+
 ## API
 
 ### Props
@@ -70,10 +71,24 @@ const items = [
 
 ### Slots
 
-| Slot   | Description  |
-| ------ | ------------ |
-| `item` | Custom item. |
+| Slot   | Payload                                 | Description  |
+| ------ | --------------------------------------- | ------------ |
+| `item` | `item: CarouselItem`<br>`index: number` | Custom item. |
 
-## Examples
+### Type definitions
 
-- `BasicDemo.en-US.vue`: Carousel with autoplay
+#### `CarouselItem`
+
+Carousel item: a URL or an object with alt text.
+
+```ts
+string | { src: string; alt?: string }
+```
+
+#### `CarouselIndicators`
+
+Indicator type.
+
+```ts
+'point' | 'number' | 'none';
+```
