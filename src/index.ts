@@ -5,4 +5,4 @@ export type {
   Emits as CarouselEmits,
   Props as CarouselProps,
   Slots as CarouselSlots,
-} from './carousel.types';
+} from './UCarousel.vue';
