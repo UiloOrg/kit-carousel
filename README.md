@@ -1,22 +1,22 @@
-# UCarousel 轮播
+# UCarousel Carousel
 
-简体中文 | [English](https://github.com/UiloOrg/kit-carousel/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-carousel/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-图片轮播：自动播放、循环、指示器、箭头、悬停暂停与键盘切换，尊重减少动画偏好。
+Image carousel with autoplay, loop, indicators, arrows, hover pause and keyboard navigation; respects reduced motion.
 
-- 分类：数据展示
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
+- Category：Data Display
+- Since：0.1.0
+- Repository：[UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-carousel
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -43,43 +43,43 @@ const items = [
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Carousel with autoplay
 
 ## API
 
-### 属性
+### Props
 
-| 属性            | 类型                 | 默认值    | 说明                     |
-| --------------- | -------------------- | --------- | ------------------------ |
-| `items`         | `CarouselItem[]`     | `—`       | 轮播项。                 |
-| `index?`        | `number`             | `—`       | 当前索引。               |
-| `autoplay?`     | `boolean`            | `false`   | 是否自动播放。           |
-| `interval?`     | `number`             | `3000`    | 自动播放间隔（毫秒）。   |
-| `loop?`         | `boolean`            | `true`    | 是否循环。               |
-| `indicators?`   | `CarouselIndicators` | `'point'` | 指示器形态。             |
-| `arrows?`       | `boolean`            | `false`   | 是否显示左右箭头。       |
-| `pauseOnHover?` | `boolean`            | `true`    | 悬停时是否暂停自动播放。 |
+| Prop            | Type                 | Default   | Description                        |
+| --------------- | -------------------- | --------- | ---------------------------------- |
+| `items`         | `CarouselItem[]`     | `—`       | Carousel items.                    |
+| `index?`        | `number`             | `—`       | Current index.                     |
+| `autoplay?`     | `boolean`            | `false`   | Whether to autoplay.               |
+| `interval?`     | `number`             | `3000`    | Autoplay interval in milliseconds. |
+| `loop?`         | `boolean`            | `true`    | Whether to loop.                   |
+| `indicators?`   | `CarouselIndicators` | `'point'` | Indicator type.                    |
+| `arrows?`       | `boolean`            | `false`   | Whether to show arrows.            |
+| `pauseOnHover?` | `boolean`            | `true`    | Whether hovering pauses autoplay.  |
 
-### 事件
+### Events
 
-| 事件           | 参数              | 说明       |
-| -------------- | ----------------- | ---------- |
-| `update:index` | `[index: number]` | 索引变化。 |
-| `change`       | `[index: number]` | 索引变化。 |
+| Event          | Payload           | Description                     |
+| -------------- | ----------------- | ------------------------------- |
+| `update:index` | `[index: number]` | Emitted when the index changes. |
+| `change`       | `[index: number]` | Emitted when the index changes. |
 
-### 插槽
+### Slots
 
-| 插槽   | 参数                                    | 说明           |
-| ------ | --------------------------------------- | -------------- |
-| `item` | `item: CarouselItem`<br>`index: number` | 自定义轮播项。 |
+| Slot   | Payload                                 | Description  |
+| ------ | --------------------------------------- | ------------ |
+| `item` | `item: CarouselItem`<br>`index: number` | Custom item. |
 
-### 类型定义
+### Type definitions
 
 #### `CarouselItem`
 
-轮播项：图片地址或带替代文本的对象。
+Carousel item: a URL or an object with alt text.
 
 ```ts
 string | { src: string; alt?: string }
@@ -87,7 +87,7 @@ string | { src: string; alt?: string }
 
 #### `CarouselIndicators`
 
-指示器形态。
+Indicator type.
 
 ```ts
 'point' | 'number' | 'none';
