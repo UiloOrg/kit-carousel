@@ -173,7 +173,7 @@ onBeforeUnmount(clearTimer);
           :aria-label="`${itemIndex + 1} / ${list.length}`"
           :aria-hidden="itemIndex === current ? undefined : 'true'"
         >
-          <slot name="item" :item="item" :index="index">
+          <slot name="item" :item="item" :index="itemIndex">
             <img class="u-carousel__img" :src="item.src" :alt="item.alt" />
           </slot>
         </div>
