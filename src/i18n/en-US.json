@@ -15,5 +15,6 @@
   "examples.BasicDemo": "Carousel with autoplay",
   "examples.VerticalDemo": "Vertical carousel",
   "examples.SlotDemo": "Custom slides (live cards)",
-  "examples.PeekDemo": "Peek and scale"
+  "examples.PeekDemo": "Peek and scale",
+  "examples.AutoplayDemo": "Autoplay"
 }

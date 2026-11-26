@@ -94,6 +94,7 @@ const items = [
 ## 示例
 
 - `BasicDemo.vue`：基础用法
+- `AutoplayDemo.vue`：自动轮播
 - `PeekDemo.vue`：侧边露出与缩放
 - `VerticalDemo.vue`：纵向轮播
 - `SlotDemo.vue`：自定义内容（直播卡片）
@@ -125,11 +126,19 @@ const items = [
 | `update:index` | `[index: number]` | 索引变化。 |
 | `change`       | `[index: number]` | 索引变化。 |
 
+### 实例方法
+
+| 方法   | 类型                      | 说明                 |
+| ------ | ------------------------- | -------------------- |
+| `next` | `(step?: number) => void` | 前进或后退指定步数。 |
+| `prev` | `() => void`              | 上一张。             |
+| `jump` | `(index: number) => void` | 跳到指定索引。       |
+
 ### 插槽
 
-| 插槽   | 参数                                    | 说明           |
-| ------ | --------------------------------------- | -------------- |
-| `item` | `item: CarouselItem`<br>`index: number` | 自定义轮播项。 |
+| 插槽   | 参数                                                                             | 说明           |
+| ------ | -------------------------------------------------------------------------------- | -------------- |
+| `item` | `item: CarouselItem`<br>`index: number`<br>`active: boolean`<br>`clone: boolean` | 自定义轮播项。 |
 
 ### 类型定义
 

@@ -96,6 +96,7 @@ const items = [
 ## Examples
 
 - `BasicDemo.en-US.vue`: Carousel with autoplay
+- `AutoplayDemo.en-US.vue`: Autoplay
 - `PeekDemo.en-US.vue`: Peek and scale
 - `VerticalDemo.en-US.vue`: Vertical carousel
 - `SlotDemo.en-US.vue`: Custom slides (live cards)
@@ -127,11 +128,19 @@ const items = [
 | `update:index` | `[index: number]` | Emitted when the index changes. |
 | `change`       | `[index: number]` | Emitted when the index changes. |
 
+### Exposed API
+
+| Method | Type                      | Description                         |
+| ------ | ------------------------- | ----------------------------------- |
+| `next` | `(step?: number) => void` | Move by the given number of slides. |
+| `prev` | `() => void`              | Go to the previous slide.           |
+| `jump` | `(index: number) => void` | Jump to a specific index.           |
+
 ### Slots
 
-| Slot   | Payload                                 | Description  |
-| ------ | --------------------------------------- | ------------ |
-| `item` | `item: CarouselItem`<br>`index: number` | Custom item. |
+| Slot   | Payload                                                                          | Description  |
+| ------ | -------------------------------------------------------------------------------- | ------------ |
+| `item` | `item: CarouselItem`<br>`index: number`<br>`active: boolean`<br>`clone: boolean` | Custom item. |
 
 ### Type definitions
 

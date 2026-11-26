@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import { UCarousel } from '@uilo/kit-carousel';
+
+const items = [
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320'%3E%3Crect width='640' height='320' fill='%234F7CFF'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320'%3E%3Crect width='640' height='320' fill='%2322C55E'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320'%3E%3Crect width='640' height='320' fill='%23F59E0B'/%3E%3C/svg%3E",
+];
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">自动轮播（悬停暂停）</h3>
+      <div class="demo-carousel">
+        <UCarousel
+          :items="items"
+          autoplay
+          :interval="2000"
+          :pause-on-hover="true"
+          arrows
+          indicators="number"
+        />
+      </div>
+      <p class="demo-note">每 2 秒自动切换；鼠标悬停时暂停，移出后继续。</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">悬停继续轮播</h3>
+      <div class="demo-carousel">
+        <UCarousel
+          :items="items"
+          autoplay
+          :interval="2000"
+          :pause-on-hover="false"
+          arrows
+          indicators="number"
+        />
+      </div>
+      <p class="demo-note">关闭悬停暂停后，鼠标停留在轮播上仍会继续自动切换。</p>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-carousel {
+  width: 320px;
+  max-width: 100%;
+}
+
+.demo-note {
+  max-width: 320px;
+  margin: 0;
+  color: var(--uilo-color-text-tertiary);
+  font-size: var(--uilo-font-size-12);
+  line-height: var(--uilo-line-height-relaxed);
+}
+</style>

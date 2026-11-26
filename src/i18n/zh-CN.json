@@ -3,5 +3,6 @@
   "meta.description": "图片轮播：自动播放、循环、指示器、箭头、悬停暂停与键盘切换，尊重减少动画偏好。",
   "examples.VerticalDemo": "纵向轮播",
   "examples.SlotDemo": "自定义内容（直播卡片）",
-  "examples.PeekDemo": "侧边露出与缩放"
+  "examples.PeekDemo": "侧边露出与缩放",
+  "examples.AutoplayDemo": "自动轮播"
 }

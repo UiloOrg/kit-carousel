@@ -399,14 +399,21 @@ const onKeydown = (event: KeyboardEvent): void => {
 };
 
 const onMouseEnter = (): void => {
-  if (props.pauseOnHover) paused.value = true;
+  if (!props.pauseOnHover) return;
+  paused.value = true;
+  clearTimer();
 };
 
 const onMouseLeave = (): void => {
-  if (props.pauseOnHover) paused.value = false;
+  if (!props.pauseOnHover) return;
+  paused.value = false;
+  startTimer();
 };
 
-watch([() => props.autoplay, () => props.interval, paused, reducedMotion], startTimer);
+watch(
+  [() => props.autoplay, () => props.interval, () => list.value.length, reducedMotion],
+  startTimer,
+);
 
 watch(
   () => props.index,

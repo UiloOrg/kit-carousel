@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
 import UCarousel from '../src/UCarousel.vue';
@@ -171,5 +171,44 @@ describe('UCarousel', () => {
     const count = wrapper.emitted('change')?.length ?? 0;
     await new Promise((resolve) => setTimeout(resolve, 120));
     expect(wrapper.emitted('change')?.length ?? 0).toBe(count);
+  });
+});
+
+describe('UCarousel autoplay', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('自动切换并在悬停时暂停', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UCarousel, {
+      props: { items, autoplay: true, interval: 1000, pauseOnHover: true },
+    });
+    vi.advanceTimersByTime(1000);
+    await nextTick();
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([1]);
+
+    await wrapper.trigger('mouseenter');
+    vi.advanceTimersByTime(3000);
+    await nextTick();
+    expect(wrapper.emitted('change')).toHaveLength(1);
+
+    await wrapper.trigger('mouseleave');
+    vi.advanceTimersByTime(1000);
+    await nextTick();
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([2]);
+    wrapper.unmount();
+  });
+
+  it('关闭 pauseOnHover 时悬停继续切换', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UCarousel, {
+      props: { items, autoplay: true, interval: 1000, pauseOnHover: false },
+    });
+    await wrapper.trigger('mouseenter');
+    vi.advanceTimersByTime(2000);
+    await nextTick();
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([2]);
+    wrapper.unmount();
   });
 });
