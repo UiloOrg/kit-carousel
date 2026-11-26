@@ -30,15 +30,63 @@ const items = [
 </script>
 
 <template>
-  <div class="demo-carousel">
-    <UCarousel :items="items" autoplay :interval="2000" arrows indicators="number" />
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">无限循环</h3>
+      <div class="demo-carousel">
+        <UCarousel
+          :items="items"
+          autoplay
+          :interval="2500"
+          arrows
+          indicators="number"
+          :pause-on-hover="true"
+        />
+      </div>
+      <p class="demo-note">首尾切换通过克隆项无缝衔接，支持拖动；悬停时暂停自动播放。</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">关闭循环</h3>
+      <div class="demo-carousel">
+        <UCarousel :items="items" :loop="false" arrows indicators="point" />
+      </div>
+      <p class="demo-note">到达边界后停止，不渲染克隆项。</p>
+    </section>
   </div>
 </template>
 
 <style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
 .demo-carousel {
   width: 480px;
   max-width: 100%;
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
 }
 </style>
 ```
@@ -46,21 +94,29 @@ const items = [
 ## 示例
 
 - `BasicDemo.vue`：基础用法
+- `PeekDemo.vue`：侧边露出与缩放
+- `VerticalDemo.vue`：纵向轮播
+- `SlotDemo.vue`：自定义内容（直播卡片）
 
 ## API
 
 ### 属性
 
-| 属性            | 类型                 | 默认值    | 说明                     |
-| --------------- | -------------------- | --------- | ------------------------ |
-| `items`         | `CarouselItem[]`     | `—`       | 轮播项。                 |
-| `index?`        | `number`             | `—`       | 当前索引。               |
-| `autoplay?`     | `boolean`            | `false`   | 是否自动播放。           |
-| `interval?`     | `number`             | `3000`    | 自动播放间隔（毫秒）。   |
-| `loop?`         | `boolean`            | `true`    | 是否循环。               |
-| `indicators?`   | `CarouselIndicators` | `'point'` | 指示器形态。             |
-| `arrows?`       | `boolean`            | `false`   | 是否显示左右箭头。       |
-| `pauseOnHover?` | `boolean`            | `true`    | 悬停时是否暂停自动播放。 |
+| 属性            | 类型                 | 默认值    | 说明                                     |
+| --------------- | -------------------- | --------- | ---------------------------------------- |
+| `items`         | `CarouselItem[]`     | `—`       | 轮播项。                                 |
+| `index?`        | `number`             | `—`       | 当前索引。                               |
+| `autoplay?`     | `boolean`            | `false`   | 是否自动播放。                           |
+| `interval?`     | `number`             | `3000`    | 自动播放间隔（毫秒）。                   |
+| `loop?`         | `boolean`            | `true`    | 是否循环。                               |
+| `vertical?`     | `boolean`            | `false`   | 是否纵向轮播；纵向模式需父容器给定高度。 |
+| `duration?`     | `number`             | `300`     | 切换动画时长（毫秒）。                   |
+| `touchable?`    | `boolean`            | `true`    | 是否允许拖动切换。                       |
+| `peek?`         | `number`             | `0`       | 前后相邻图片露出的范围（百分比，0–40）。 |
+| `scale?`        | `number`             | `1`       | 非当前图片的缩放比例（0.5–1）。          |
+| `indicators?`   | `CarouselIndicators` | `'point'` | 指示器形态。                             |
+| `arrows?`       | `boolean`            | `false`   | 是否显示左右箭头。                       |
+| `pauseOnHover?` | `boolean`            | `true`    | 悬停时是否暂停自动播放。                 |
 
 ### 事件
 

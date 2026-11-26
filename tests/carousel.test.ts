@@ -1,16 +1,141 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
 
 import UCarousel from '../src/UCarousel.vue';
 
 const items = ['a.png', 'b.png', 'c.png'];
 
+const firePointer = (element: Element, type: string, x: number, y: number): void => {
+  element.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, bubbles: true }));
+};
+
 describe('UCarousel', () => {
-  it('渲染全部轮播项与指示器', () => {
+  it('渲染全部轮播项、循环克隆与指示器', () => {
     const wrapper = mount(UCarousel, { props: { items, indicators: 'number' } });
-    expect(wrapper.findAll('.u-carousel__slide')).toHaveLength(3);
+    expect(wrapper.findAll('.u-carousel__slide:not(.is-clone)')).toHaveLength(3);
+    expect(wrapper.findAll('.u-carousel__slide.is-clone')).toHaveLength(4);
     expect(wrapper.find('.u-carousel__indicators').text()).toBe('1 / 3');
     expect(wrapper.attributes('aria-roledescription')).toBe('carousel');
+  });
+
+  it('首尾切换通过克隆滑入并无缝复位', async () => {
+    const wrapper = mount(UCarousel, { props: { items, arrows: true } });
+    const track = wrapper.find('.u-carousel__track');
+    expect(track.attributes('style')).toContain('calc(-200% + 0px)');
+
+    await wrapper.findAll('.u-carousel__point')[2]!.trigger('click');
+    expect(track.attributes('style')).toContain('calc(-400% + 0px)');
+
+    await wrapper.find('.u-carousel__arrow--next').trigger('click');
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([0]);
+    expect(track.attributes('style')).toContain('calc(-500% + 0px)');
+
+    await track.trigger('transitionend');
+    expect(track.attributes('style')).toContain('calc(-200% + 0px)');
+
+    await wrapper.find('.u-carousel__arrow--prev').trigger('click');
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([2]);
+    expect(track.attributes('style')).toContain('calc(-100% + 0px)');
+
+    await track.trigger('transitionend');
+    expect(track.attributes('style')).toContain('calc(-400% + 0px)');
+  });
+
+  it('拖动超过阈值切换，未超过回弹', async () => {
+    const wrapper = mount(UCarousel, { props: { items } });
+    firePointer(wrapper.element, 'pointerdown', 200, 50);
+    firePointer(wrapper.element, 'pointermove', 185, 50);
+    firePointer(wrapper.element, 'pointerup', 185, 50);
+    await nextTick();
+    expect(wrapper.emitted('change')).toBeUndefined();
+
+    firePointer(wrapper.element, 'pointerdown', 200, 50);
+    firePointer(wrapper.element, 'pointermove', 100, 50);
+    firePointer(wrapper.element, 'pointerup', 100, 50);
+    await nextTick();
+    expect(wrapper.emitted('change')?.[0]).toEqual([1]);
+  });
+
+  it('纵向轮播使用 translateY 并支持上下拖动', async () => {
+    const wrapper = mount(UCarousel, { props: { items, vertical: true, duration: 500 } });
+    const track = wrapper.find('.u-carousel__track');
+    expect(wrapper.find('.u-carousel').classes()).toContain('u-carousel--vertical');
+    expect(track.attributes('style')).toContain('translateY(calc(-200% + 0px))');
+    expect(track.attributes('style')).toContain('transition-duration: 500ms');
+
+    firePointer(wrapper.element, 'pointerdown', 50, 200);
+    firePointer(wrapper.element, 'pointermove', 50, 100);
+    firePointer(wrapper.element, 'pointerup', 50, 100);
+    await nextTick();
+    expect(wrapper.emitted('change')?.[0]).toEqual([1]);
+  });
+
+  it('peek 露出相邻图片并缩放非当前项', () => {
+    const wrapper = mount(UCarousel, { props: { items, peek: 10, scale: 0.8 } });
+    const style = wrapper.attributes('style') ?? '';
+    expect(style).toContain('--u-carousel-slide-size: 80%');
+    expect(style).toContain('--u-carousel-scale: 0.8');
+    expect(wrapper.find('.u-carousel__track').attributes('style')).toContain('calc(-150% + 0px)');
+    const active = wrapper
+      .findAll('.u-carousel__slide:not(.is-clone)')
+      .filter((slide) => slide.classes().includes('is-active'));
+    expect(active).toHaveLength(1);
+  });
+
+  it('peek 与 scale 在首尾切换前后保持两侧邻居一致', async () => {
+    const wrapper = mount(UCarousel, {
+      props: { items, peek: 12, scale: 0.86, arrows: true },
+    });
+    const track = wrapper.find('.u-carousel__track');
+    const neighbors = (): { left?: string; right?: string; active: number } => {
+      const slides = wrapper.findAll('.u-carousel__slide');
+      const activeIndex = slides.findIndex((slide) => slide.classes().includes('is-active'));
+      const src = (index: number): string | undefined =>
+        slides[index]?.find('img').attributes('src');
+      return {
+        left: src(activeIndex - 1),
+        right: src(activeIndex + 1),
+        active: slides.filter((slide) => slide.classes().includes('is-active')).length,
+      };
+    };
+
+    expect(neighbors()).toEqual({ left: 'c.png', right: 'b.png', active: 1 });
+
+    await wrapper.find('.u-carousel__arrow--prev').trigger('click');
+    const duringWrap = neighbors();
+    expect(duringWrap).toEqual({ left: 'b.png', right: 'a.png', active: 1 });
+    expect(track.attributes('style')).toContain('calc(-64% + 0px)');
+
+    await track.trigger('transitionend');
+    expect(neighbors()).toEqual(duringWrap);
+    expect(track.attributes('style')).toContain('calc(-292% + 0px)');
+  });
+
+  it('子元素 transitionend 不提前触发复位', async () => {
+    const wrapper = mount(UCarousel, { props: { items, arrows: true, peek: 10 } });
+    const track = wrapper.find('.u-carousel__track');
+
+    await wrapper.findAll('.u-carousel__point')[2]!.trigger('click');
+    await wrapper.find('.u-carousel__arrow--next').trigger('click');
+    const duringWrap = track.attributes('style');
+    expect(duringWrap).toContain('calc(-390% + 0px)');
+
+    wrapper
+      .findAll('.u-carousel__slide')[0]!
+      .element.dispatchEvent(new Event('transitionend', { bubbles: true }));
+    await nextTick();
+    expect(track.attributes('style')).toBe(duringWrap);
+
+    await track.trigger('transitionend');
+    expect(track.attributes('style')).toContain('calc(-150% + 0px)');
+  });
+
+  it('关闭循环时不渲染克隆并限制边界', async () => {
+    const wrapper = mount(UCarousel, { props: { items, loop: false, arrows: true } });
+    expect(wrapper.findAll('.u-carousel__slide')).toHaveLength(3);
+    await wrapper.find('.u-carousel__arrow--prev').trigger('click');
+    expect(wrapper.emitted('change')).toBeUndefined();
   });
 
   it('键盘左右切换并循环', async () => {

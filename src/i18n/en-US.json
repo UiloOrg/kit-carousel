@@ -12,5 +12,8 @@
   "events.update:index": "Emitted when the index changes.",
   "events.change": "Emitted when the index changes.",
   "slots.item": "Custom item.",
-  "examples.BasicDemo": "Carousel with autoplay"
+  "examples.BasicDemo": "Carousel with autoplay",
+  "examples.VerticalDemo": "Vertical carousel",
+  "examples.SlotDemo": "Custom slides (live cards)",
+  "examples.PeekDemo": "Peek and scale"
 }

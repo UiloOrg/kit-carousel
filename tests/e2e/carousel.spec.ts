@@ -6,9 +6,9 @@ test('carousel：渲染与切换', async ({ page }, testInfo) => {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
 
-  const carousel = page.locator('.u-carousel');
+  const carousel = page.locator('.u-carousel').first();
   await expect(carousel).toBeVisible();
-  await expect(carousel.locator('.u-carousel__slide')).toHaveCount(3);
+  await expect(carousel.locator('.u-carousel__slide:not(.is-clone)')).toHaveCount(3);
   await captureStep(page, testInfo, '01-entry');
 
   await carousel.locator('.u-carousel__arrow--next').click();

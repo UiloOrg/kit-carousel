@@ -3,6 +3,7 @@ export type {
   CarouselIndicators,
   CarouselItem,
   Emits as CarouselEmits,
+  Expose as CarouselExpose,
   Props as CarouselProps,
   Slots as CarouselSlots,
 } from './UCarousel.vue';

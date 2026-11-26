@@ -78,12 +78,19 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@uilo/kit-use-controllable-state": "^0.1.1",
+    "@uilo/kit-image": "^0.2.0",
+    "@uilo/kit-style": "^0.1.0",
     "@uilo/kit-tokens": "^0.1.1",
-    "@uilo/kit-style": "^0.1.0"
+    "@uilo/kit-use-controllable-state": "^0.1.1"
   },
   "uilo": {
     "name": "UCarousel",
-    "since": "0.1.0"
+    "since": "0.1.0",
+    "examplesOrder": [
+      "BasicDemo",
+      "PeekDemo",
+      "VerticalDemo",
+      "SlotDemo"
+    ]
   }
 }
