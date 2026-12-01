@@ -146,6 +146,32 @@ describe('UCarousel', () => {
     expect(wrapper.emitted('change')?.[1]).toEqual([0]);
   });
 
+  it('纵向轮播使用上下方向键', async () => {
+    const wrapper = mount(UCarousel, { props: { items, vertical: true } });
+    await wrapper.trigger('keydown', { key: 'ArrowUp' });
+    expect(wrapper.emitted('change')?.[0]).toEqual([2]);
+    await wrapper.trigger('keydown', { key: 'ArrowDown' });
+    expect(wrapper.emitted('change')?.[1]).toEqual([0]);
+    await wrapper.trigger('keydown', { key: 'ArrowLeft' });
+    expect(wrapper.emitted('change')).toHaveLength(2);
+  });
+
+  it('暴露区域与箭头可访问名称', () => {
+    const wrapper = mount(UCarousel, {
+      props: {
+        items,
+        arrows: true,
+        label: '推荐内容',
+        prevLabel: '上一张',
+        nextLabel: '下一张',
+      },
+    });
+    expect(wrapper.attributes('aria-label')).toBe('推荐内容');
+    expect(wrapper.find('.u-carousel__arrow--prev').attributes('aria-label')).toBe('上一张');
+    expect(wrapper.find('.u-carousel__arrow--next').attributes('aria-label')).toBe('下一张');
+    expect(wrapper.findAll('.u-carousel__point')[0]!.attributes('aria-current')).toBe('true');
+  });
+
   it('箭头切换', async () => {
     const wrapper = mount(UCarousel, { props: { items, arrows: true } });
     await wrapper.find('.u-carousel__arrow--next').trigger('click');

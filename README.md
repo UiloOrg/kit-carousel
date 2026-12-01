@@ -25,7 +25,7 @@ import { UCarousel } from '@uilo/kit-carousel';
 
 ## Examples
 
-### Carousel with autoplay
+### Loop and autoplay
 
 ```vue
 <script setup lang="ts">
@@ -50,6 +50,9 @@ const items = [
           arrows
           indicators="number"
           :pause-on-hover="true"
+          label="Featured images"
+          prev-label="Previous slide"
+          next-label="Next slide"
         />
       </div>
       <p class="demo-note">
@@ -60,7 +63,15 @@ const items = [
     <section class="demo-item">
       <h3 class="demo-item__title">Loop off</h3>
       <div class="demo-carousel">
-        <UCarousel :items="items" :loop="false" arrows indicators="point" />
+        <UCarousel
+          :items="items"
+          :loop="false"
+          arrows
+          indicators="point"
+          label="Non-looping images"
+          prev-label="Previous slide"
+          next-label="Next slide"
+        />
       </div>
       <p class="demo-note">Stops at the edges and renders no cloned slides.</p>
     </section>
@@ -411,21 +422,24 @@ const metas = ['124k watching', '32k watching', '18k watching'];
 
 ### Props
 
-| Prop            | Type                 | Default   | Description                                                         |
-| --------------- | -------------------- | --------- | ------------------------------------------------------------------- |
-| `items`         | `CarouselItem[]`     | `—`       | Carousel items.                                                     |
-| `index?`        | `number`             | `—`       | Current index.                                                      |
-| `autoplay?`     | `boolean`            | `false`   | Whether to autoplay.                                                |
-| `interval?`     | `number`             | `3000`    | Autoplay interval in milliseconds.                                  |
-| `loop?`         | `boolean`            | `true`    | Whether to loop.                                                    |
-| `vertical?`     | `boolean`            | `false`   | Whether to slide vertically; vertical mode requires a sized parent. |
-| `duration?`     | `number`             | `300`     | Transition duration in milliseconds.                                |
-| `touchable?`    | `boolean`            | `true`    | Whether dragging switches slides.                                   |
-| `peek?`         | `number`             | `0`       | Percentage of neighbouring slides to reveal on both sides (0–40).   |
-| `scale?`        | `number`             | `1`       | Scale of inactive slides (0.5–1).                                   |
-| `indicators?`   | `CarouselIndicators` | `'point'` | Indicator type.                                                     |
-| `arrows?`       | `boolean`            | `false`   | Whether to show arrows.                                             |
-| `pauseOnHover?` | `boolean`            | `true`    | Whether hovering pauses autoplay.                                   |
+| Prop            | Type                 | Default            | Description                                                         |
+| --------------- | -------------------- | ------------------ | ------------------------------------------------------------------- |
+| `items`         | `CarouselItem[]`     | `—`                | Carousel items.                                                     |
+| `index?`        | `number`             | `—`                | Current index.                                                      |
+| `autoplay?`     | `boolean`            | `false`            | Whether to autoplay.                                                |
+| `interval?`     | `number`             | `3000`             | Autoplay interval in milliseconds.                                  |
+| `loop?`         | `boolean`            | `true`             | Whether to loop.                                                    |
+| `vertical?`     | `boolean`            | `false`            | Whether to slide vertically; vertical mode requires a sized parent. |
+| `duration?`     | `number`             | `300`              | Transition duration in milliseconds.                                |
+| `touchable?`    | `boolean`            | `true`             | Whether dragging switches slides.                                   |
+| `peek?`         | `number`             | `0`                | Percentage of neighbouring slides to reveal on both sides (0–40).   |
+| `scale?`        | `number`             | `1`                | Scale of inactive slides (0.5–1).                                   |
+| `indicators?`   | `CarouselIndicators` | `'point'`          | Indicator type.                                                     |
+| `arrows?`       | `boolean`            | `false`            | Whether to show arrows.                                             |
+| `pauseOnHover?` | `boolean`            | `true`             | Whether hovering pauses autoplay.                                   |
+| `label?`        | `string`             | `—`                | Accessible name for the carousel region.                            |
+| `prevLabel?`    | `string`             | `'Previous slide'` | Accessible name for the previous button.                            |
+| `nextLabel?`    | `string`             | `'Next slide'`     | Accessible name for the next button.                                |
 
 ### Events
 

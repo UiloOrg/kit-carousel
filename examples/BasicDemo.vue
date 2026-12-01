@@ -20,6 +20,9 @@ const items = [
           arrows
           indicators="number"
           :pause-on-hover="true"
+          label="推荐图片"
+          prev-label="上一张"
+          next-label="下一张"
         />
       </div>
       <p class="demo-note">首尾切换通过克隆项无缝衔接，支持拖动；悬停时暂停自动播放。</p>
@@ -28,7 +31,15 @@ const items = [
     <section class="demo-item">
       <h3 class="demo-item__title">关闭循环</h3>
       <div class="demo-carousel">
-        <UCarousel :items="items" :loop="false" arrows indicators="point" />
+        <UCarousel
+          :items="items"
+          :loop="false"
+          arrows
+          indicators="point"
+          label="非循环图片"
+          prev-label="上一张"
+          next-label="下一张"
+        />
       </div>
       <p class="demo-note">到达边界后停止，不渲染克隆项。</p>
     </section>

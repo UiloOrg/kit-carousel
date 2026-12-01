@@ -20,6 +20,9 @@ const items = [
           arrows
           indicators="number"
           :pause-on-hover="true"
+          label="Featured images"
+          prev-label="Previous slide"
+          next-label="Next slide"
         />
       </div>
       <p class="demo-note">
@@ -30,7 +33,15 @@ const items = [
     <section class="demo-item">
       <h3 class="demo-item__title">Loop off</h3>
       <div class="demo-carousel">
-        <UCarousel :items="items" :loop="false" arrows indicators="point" />
+        <UCarousel
+          :items="items"
+          :loop="false"
+          arrows
+          indicators="point"
+          label="Non-looping images"
+          prev-label="Previous slide"
+          next-label="Next slide"
+        />
       </div>
       <p class="demo-note">Stops at the edges and renders no cloned slides.</p>
     </section>

@@ -1,5 +1,20 @@
-import { createApp } from 'vue';
+import { createApp, defineComponent, h } from 'vue';
 
-import Demo from '../../examples/BasicDemo.vue';
+import BasicDemo from '../../examples/BasicDemo.vue';
+import PeekDemo from '../../examples/PeekDemo.vue';
+import SlotDemo from '../../examples/SlotDemo.vue';
+import VerticalDemo from '../../examples/VerticalDemo.vue';
 
-createApp(Demo).mount('#app');
+const App = defineComponent({
+  setup() {
+    return () =>
+      h('main', { class: 'e2e-page' }, [
+        h('section', { id: 'basic' }, [h(BasicDemo)]),
+        h('section', { id: 'vertical' }, [h(VerticalDemo)]),
+        h('section', { id: 'slot' }, [h(SlotDemo)]),
+        h('section', { id: 'peek' }, [h(PeekDemo)]),
+      ]);
+  },
+});
+
+createApp(App).mount('#app');

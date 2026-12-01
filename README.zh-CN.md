@@ -25,7 +25,7 @@ import { UCarousel } from '@uilo/kit-carousel';
 
 ## 示例
 
-### 基础用法
+### 循环与自动轮播
 
 ```vue
 <script setup lang="ts">
@@ -50,6 +50,9 @@ const items = [
           arrows
           indicators="number"
           :pause-on-hover="true"
+          label="推荐图片"
+          prev-label="上一张"
+          next-label="下一张"
         />
       </div>
       <p class="demo-note">首尾切换通过克隆项无缝衔接，支持拖动；悬停时暂停自动播放。</p>
@@ -58,7 +61,15 @@ const items = [
     <section class="demo-item">
       <h3 class="demo-item__title">关闭循环</h3>
       <div class="demo-carousel">
-        <UCarousel :items="items" :loop="false" arrows indicators="point" />
+        <UCarousel
+          :items="items"
+          :loop="false"
+          arrows
+          indicators="point"
+          label="非循环图片"
+          prev-label="上一张"
+          next-label="下一张"
+        />
       </div>
       <p class="demo-note">到达边界后停止，不渲染克隆项。</p>
     </section>
@@ -409,21 +420,24 @@ const metas = ['12.4 万观看', '3.2 万观看', '1.8 万观看'];
 
 ### 属性
 
-| 属性            | 类型                 | 默认值    | 说明                                     |
-| --------------- | -------------------- | --------- | ---------------------------------------- |
-| `items`         | `CarouselItem[]`     | `—`       | 轮播项。                                 |
-| `index?`        | `number`             | `—`       | 当前索引。                               |
-| `autoplay?`     | `boolean`            | `false`   | 是否自动播放。                           |
-| `interval?`     | `number`             | `3000`    | 自动播放间隔（毫秒）。                   |
-| `loop?`         | `boolean`            | `true`    | 是否循环。                               |
-| `vertical?`     | `boolean`            | `false`   | 是否纵向轮播；纵向模式需父容器给定高度。 |
-| `duration?`     | `number`             | `300`     | 切换动画时长（毫秒）。                   |
-| `touchable?`    | `boolean`            | `true`    | 是否允许拖动切换。                       |
-| `peek?`         | `number`             | `0`       | 前后相邻图片露出的范围（百分比，0–40）。 |
-| `scale?`        | `number`             | `1`       | 非当前图片的缩放比例（0.5–1）。          |
-| `indicators?`   | `CarouselIndicators` | `'point'` | 指示器形态。                             |
-| `arrows?`       | `boolean`            | `false`   | 是否显示左右箭头。                       |
-| `pauseOnHover?` | `boolean`            | `true`    | 悬停时是否暂停自动播放。                 |
+| 属性            | 类型                 | 默认值             | 说明                                     |
+| --------------- | -------------------- | ------------------ | ---------------------------------------- |
+| `items`         | `CarouselItem[]`     | `—`                | 轮播项。                                 |
+| `index?`        | `number`             | `—`                | 当前索引。                               |
+| `autoplay?`     | `boolean`            | `false`            | 是否自动播放。                           |
+| `interval?`     | `number`             | `3000`             | 自动播放间隔（毫秒）。                   |
+| `loop?`         | `boolean`            | `true`             | 是否循环。                               |
+| `vertical?`     | `boolean`            | `false`            | 是否纵向轮播；纵向模式需父容器给定高度。 |
+| `duration?`     | `number`             | `300`              | 切换动画时长（毫秒）。                   |
+| `touchable?`    | `boolean`            | `true`             | 是否允许拖动切换。                       |
+| `peek?`         | `number`             | `0`                | 前后相邻图片露出的范围（百分比，0–40）。 |
+| `scale?`        | `number`             | `1`                | 非当前图片的缩放比例（0.5–1）。          |
+| `indicators?`   | `CarouselIndicators` | `'point'`          | 指示器形态。                             |
+| `arrows?`       | `boolean`            | `false`            | 是否显示左右箭头。                       |
+| `pauseOnHover?` | `boolean`            | `true`             | 悬停时是否暂停自动播放。                 |
+| `label?`        | `string`             | `—`                | 轮播区域可访问名称。                     |
+| `prevLabel?`    | `string`             | `'Previous slide'` | 上一张按钮的可访问名称。                 |
+| `nextLabel?`    | `string`             | `'Next slide'`     | 下一张按钮的可访问名称。                 |
 
 ### 事件
 

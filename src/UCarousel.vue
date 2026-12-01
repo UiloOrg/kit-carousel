@@ -82,6 +82,23 @@ export interface Props {
    * @en Whether hovering pauses autoplay.
    */
   pauseOnHover?: boolean;
+  /**
+   * 轮播区域可访问名称。
+   * @en Accessible name for the carousel region.
+   */
+  label?: string;
+  /**
+   * 上一张按钮的可访问名称。
+   * @default 'Previous slide'
+   * @en Accessible name for the previous button.
+   */
+  prevLabel?: string;
+  /**
+   * 下一张按钮的可访问名称。
+   * @default 'Next slide'
+   * @en Accessible name for the next button.
+   */
+  nextLabel?: string;
 }
 
 /** 轮播事件。
@@ -144,6 +161,9 @@ const props = withDefaults(defineProps<Props>(), {
   indicators: 'point',
   arrows: false,
   pauseOnHover: true,
+  label: '',
+  prevLabel: 'Previous slide',
+  nextLabel: 'Next slide',
 });
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
@@ -393,9 +413,11 @@ const startTimer = (): void => {
 };
 
 const onKeydown = (event: KeyboardEvent): void => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  const prevKey = props.vertical ? 'ArrowUp' : 'ArrowLeft';
+  const nextKey = props.vertical ? 'ArrowDown' : 'ArrowRight';
+  if (event.key !== prevKey && event.key !== nextKey) return;
   event.stopPropagation();
-  go(event.key === 'ArrowLeft' ? -1 : 1);
+  go(event.key === prevKey ? -1 : 1);
 };
 
 const onMouseEnter = (): void => {
@@ -454,6 +476,7 @@ defineExpose({
     :style="rootStyle"
     role="region"
     aria-roledescription="carousel"
+    v-bind="label ? { 'aria-label': label } : {}"
     tabindex="0"
     @keydown="onKeydown"
     @mouseenter="onMouseEnter"
@@ -501,10 +524,20 @@ defineExpose({
       </div>
     </div>
     <template v-if="arrows && list.length > 1">
-      <button type="button" class="u-carousel__arrow u-carousel__arrow--prev" @click="go(-1)">
+      <button
+        type="button"
+        class="u-carousel__arrow u-carousel__arrow--prev"
+        :aria-label="prevLabel"
+        @click="go(-1)"
+      >
         ‹
       </button>
-      <button type="button" class="u-carousel__arrow u-carousel__arrow--next" @click="go(1)">
+      <button
+        type="button"
+        class="u-carousel__arrow u-carousel__arrow--next"
+        :aria-label="nextLabel"
+        @click="go(1)"
+      >
         ›
       </button>
     </template>
@@ -520,6 +553,7 @@ defineExpose({
           class="u-carousel__point"
           :class="{ 'is-active': itemIndex === current }"
           :aria-label="`${itemIndex + 1} / ${list.length}`"
+          :aria-current="itemIndex === current ? 'true' : undefined"
           @click="jump(itemIndex)"
         />
       </template>
