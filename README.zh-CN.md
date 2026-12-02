@@ -435,7 +435,7 @@ const metas = ['12.4 万观看', '3.2 万观看', '1.8 万观看'];
 | `indicators?`   | `CarouselIndicators` | `'point'`          | 指示器形态。                             |
 | `arrows?`       | `boolean`            | `false`            | 是否显示左右箭头。                       |
 | `pauseOnHover?` | `boolean`            | `true`             | 悬停时是否暂停自动播放。                 |
-| `label?`        | `string`             | `—`                | 轮播区域可访问名称。                     |
+| `label?`        | `string`             | `''`               | 轮播区域可访问名称。                     |
 | `prevLabel?`    | `string`             | `'Previous slide'` | 上一张按钮的可访问名称。                 |
 | `nextLabel?`    | `string`             | `'Next slide'`     | 下一张按钮的可访问名称。                 |
 

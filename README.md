@@ -437,7 +437,7 @@ const metas = ['124k watching', '32k watching', '18k watching'];
 | `indicators?`   | `CarouselIndicators` | `'point'`          | Indicator type.                                                     |
 | `arrows?`       | `boolean`            | `false`            | Whether to show arrows.                                             |
 | `pauseOnHover?` | `boolean`            | `true`             | Whether hovering pauses autoplay.                                   |
-| `label?`        | `string`             | `—`                | Accessible name for the carousel region.                            |
+| `label?`        | `string`             | `''`               | Accessible name for the carousel region.                            |
 | `prevLabel?`    | `string`             | `'Previous slide'` | Accessible name for the previous button.                            |
 | `nextLabel?`    | `string`             | `'Next slide'`     | Accessible name for the next button.                                |
 

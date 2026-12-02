@@ -145,11 +145,12 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { UImage } from '@uilo/kit-image';
 import { useControllableState } from '@uilo/kit-use-controllable-state';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   autoplay: false,
   interval: 3000,
   loop: true,
@@ -166,6 +167,7 @@ const props = withDefaults(defineProps<Props>(), {
   nextLabel: 'Next slide',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UCarousel', rawProps);
 defineSlots<Slots>();
 
 const { state: current, setState: setCurrent } = useControllableState<number>({
@@ -193,8 +195,8 @@ const normalize = (index: number): number => {
   return Math.min(Math.max(index, 0), list.value.length - 1);
 };
 
-const loop = computed(() => props.loop && list.value.length > 1);
-const offset = computed(() => (loop.value ? 2 : 0));
+const resolvedLoop = computed(() => props.loop && list.value.length > 1);
+const offset = computed(() => (resolvedLoop.value ? 2 : 0));
 
 interface Slide {
   item: { src: string; alt?: string };
@@ -204,7 +206,7 @@ interface Slide {
 
 const slides = computed<Slide[]>(() => {
   const real = list.value.map((item, realIndex) => ({ item, realIndex, clone: false }));
-  if (!loop.value) return real;
+  if (!resolvedLoop.value) return real;
   const count = list.value.length;
   const tail = list.value.slice(-offset.value).map((item, index) => ({
     item,
@@ -280,7 +282,7 @@ const onTransitionEnd = (event: TransitionEvent): void => {
 
 const settle = (): void => {
   clearSettle();
-  if (loop.value) {
+  if (resolvedLoop.value) {
     const firstReal = offset.value;
     const lastReal = offset.value + list.value.length - 1;
     if (position.value < firstReal) instantTo(lastReal);
@@ -298,7 +300,7 @@ const go = (step: number): void => {
   if (list.value.length < 2) return;
   if (settleTimer) settle();
   const next = normalize(current.value + step);
-  if (!loop.value) {
+  if (!resolvedLoop.value) {
     if (next === current.value) return;
     setCurrent(next);
     position.value = next;
@@ -327,7 +329,7 @@ const jump = (index: number): void => {
 };
 
 const atEdge = (delta: number): boolean =>
-  !loop.value &&
+  !resolvedLoop.value &&
   ((position.value === 0 && delta > 0) || (position.value === list.value.length - 1 && delta < 0));
 
 const onPointerDown = (event: PointerEvent): void => {

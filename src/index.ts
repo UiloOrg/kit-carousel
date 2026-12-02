@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UCarousel } from './UCarousel.vue';
 export type {
   CarouselIndicators,
