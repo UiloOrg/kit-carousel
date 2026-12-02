@@ -188,7 +188,7 @@ const items = [
 .demo-note {
   max-width: 320px;
   margin: 0;
-  color: var(--uilo-color-text-tertiary);
+  color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
   line-height: var(--uilo-line-height-relaxed);
 }
