@@ -41,7 +41,7 @@ const metas = ['124k watching', '32k watching', '18k watching'];
 
 <style scoped>
 .carousel-slot {
-  width: 480px;
+  width: min(100%, var(--uilo-size-480));
   max-width: 100%;
 }
 

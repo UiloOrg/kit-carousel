@@ -101,7 +101,7 @@ const items = [
 }
 
 .demo-carousel {
-  width: 480px;
+  width: min(100%, 480px);
   max-width: 100%;
 }
 
@@ -183,12 +183,12 @@ const items = [
 }
 
 .demo-carousel {
-  width: 320px;
+  width: min(100%, 320px);
   max-width: 100%;
 }
 
 .demo-note {
-  max-width: 320px;
+  max-width: min(100%, 320px);
   margin: 0;
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
@@ -263,7 +263,7 @@ const items = [
 }
 
 .peek-carousel {
-  width: 480px;
+  width: min(100%, 480px);
   max-width: 100%;
 }
 
@@ -300,7 +300,7 @@ const colors = ['#4F7CFF', '#22C55E', '#F59E0B'];
 
 <style scoped>
 .carousel-vertical {
-  width: 360px;
+  width: min(100%, 360px);
   max-width: 100%;
   height: 260px;
 }
@@ -373,7 +373,7 @@ const metas = ['124k watching', '32k watching', '18k watching'];
 
 <style scoped>
 .carousel-slot {
-  width: 480px;
+  width: min(100%, 480px);
   max-width: 100%;
 }
 

@@ -61,7 +61,7 @@ const items = [
 }
 
 .peek-carousel {
-  width: 480px;
+  width: min(100%, var(--uilo-size-480));
   max-width: 100%;
 }
 

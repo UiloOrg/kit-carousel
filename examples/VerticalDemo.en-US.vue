@@ -20,9 +20,9 @@ const colors = ['#4F7CFF', '#22C55E', '#F59E0B'];
 
 <style scoped>
 .carousel-vertical {
-  width: 360px;
+  width: min(100%, var(--uilo-size-360));
   max-width: 100%;
-  height: 260px;
+  height: calc(260 * var(--uilo-unit));
 }
 
 .notice {

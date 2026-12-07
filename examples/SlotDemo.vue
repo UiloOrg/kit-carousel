@@ -41,7 +41,7 @@ const metas = ['12.4 万观看', '3.2 万观看', '1.8 万观看'];
 
 <style scoped>
 .carousel-slot {
-  width: 480px;
+  width: min(100%, var(--uilo-size-480));
   max-width: 100%;
 }
 

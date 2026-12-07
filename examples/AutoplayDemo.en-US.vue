@@ -65,12 +65,12 @@ const items = [
 }
 
 .demo-carousel {
-  width: 320px;
+  width: min(100%, var(--uilo-size-320));
   max-width: 100%;
 }
 
 .demo-note {
-  max-width: 320px;
+  max-width: min(100%, var(--uilo-size-320));
   margin: 0;
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
