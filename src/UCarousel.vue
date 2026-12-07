@@ -601,8 +601,8 @@ defineExpose({
 }
 
 .u-carousel:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
-  outline-offset: calc(var(--uilo-focus-ring-offset) * -1);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
 .u-carousel__viewport {
