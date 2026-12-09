@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UCarousel Carousel
 
 English | [简体中文](https://github.com/UiloOrg/kit-carousel/blob/main/README.zh-CN.md)
@@ -101,7 +108,7 @@ const items = [
 }
 
 .demo-carousel {
-  width: min(100%, 480px);
+  width: min(100%, var(--uilo-size-480));
   max-width: 100%;
 }
 
@@ -183,12 +190,12 @@ const items = [
 }
 
 .demo-carousel {
-  width: min(100%, 320px);
+  width: min(100%, var(--uilo-size-320));
   max-width: 100%;
 }
 
 .demo-note {
-  max-width: min(100%, 320px);
+  max-width: min(100%, var(--uilo-size-320));
   margin: 0;
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
@@ -263,7 +270,7 @@ const items = [
 }
 
 .peek-carousel {
-  width: min(100%, 480px);
+  width: min(100%, var(--uilo-size-480));
   max-width: 100%;
 }
 
@@ -300,9 +307,9 @@ const colors = ['#4F7CFF', '#22C55E', '#F59E0B'];
 
 <style scoped>
 .carousel-vertical {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
   max-width: 100%;
-  height: 260px;
+  height: calc(260 * var(--uilo-unit));
 }
 
 .notice {
@@ -373,7 +380,7 @@ const metas = ['124k watching', '32k watching', '18k watching'];
 
 <style scoped>
 .carousel-slot {
-  width: min(100%, 480px);
+  width: min(100%, var(--uilo-size-480));
   max-width: 100%;
 }
 

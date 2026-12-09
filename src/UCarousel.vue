@@ -600,11 +600,6 @@ defineExpose({
   flex-direction: column;
 }
 
-.u-carousel:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
-}
-
 .u-carousel__viewport {
   overflow: hidden;
 }
@@ -715,6 +710,25 @@ defineExpose({
 @media (prefers-reduced-motion: reduce) {
   .u-carousel__track {
     transition: none;
+  }
+}
+
+@media (pointer: coarse), (width <= 640px) {
+  .u-carousel__arrow {
+    width: var(--uilo-control-height-touch-min);
+    height: var(--uilo-control-height-touch-min);
+  }
+
+  .u-carousel__point {
+    position: relative;
+    width: var(--uilo-media-dot-size);
+    height: var(--uilo-media-dot-size);
+  }
+
+  .u-carousel__point::after {
+    position: absolute;
+    inset: calc((var(--uilo-media-dot-size) - var(--uilo-control-height-touch-min)) / 2);
+    content: '';
   }
 }
 </style>
