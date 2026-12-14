@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-carousel/blob/main/READM
 
 Image carousel with autoplay, loop, indicators, arrows, hover pause and keyboard navigation; respects reduced motion.
 
-- Category：Data Display
-- Since：0.1.0
-- Repository：[UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
-- Documentation：[uilo.dev/components/carousel](https://uilo.dev/components/carousel)
+- Category: Data Display
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
+- Documentation: [uiloorg.github.io/kit/components/carousel](https://uiloorg.github.io/kit/components/carousel)
 
 ## Install
 

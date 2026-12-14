@@ -16,7 +16,7 @@
 - 分类：数据展示
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
-- 文档：[uilo.dev/zh-CN/components/carousel](https://uilo.dev/zh-CN/components/carousel)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/carousel](https://uiloorg.github.io/kit/zh-CN/components/carousel)
 
 ## 安装
 
