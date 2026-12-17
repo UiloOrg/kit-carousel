@@ -5,6 +5,8 @@ import PeekDemo from '../../examples/PeekDemo.vue';
 import SlotDemo from '../../examples/SlotDemo.vue';
 import VerticalDemo from '../../examples/VerticalDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 const App = defineComponent({
   setup() {
     return () =>
@@ -13,6 +15,7 @@ const App = defineComponent({
         h('section', { id: 'vertical' }, [h(VerticalDemo)]),
         h('section', { id: 'slot' }, [h(SlotDemo)]),
         h('section', { id: 'peek' }, [h(PeekDemo)]),
+        h('section', { id: 'coverage' }, [h(CoverageDemo)]),
       ]);
   },
 });
