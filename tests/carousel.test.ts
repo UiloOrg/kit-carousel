@@ -2,12 +2,27 @@ import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
-import UCarousel from '../src/UCarousel.vue';
+import { UCarousel } from '../src';
 
 const items = ['a.png', 'b.png', 'c.png'];
 
 const firePointer = (element: Element, type: string, x: number, y: number): void => {
   element.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, bubbles: true }));
+};
+
+const firePointerWithId = (
+  element: Element,
+  type: string,
+  position: { x: number; y: number },
+  pointerId: number,
+): void => {
+  const event = new MouseEvent(type, {
+    clientX: position.x,
+    clientY: position.y,
+    bubbles: true,
+  });
+  Object.defineProperty(event, 'pointerId', { value: pointerId });
+  element.dispatchEvent(event);
 };
 
 describe('UCarousel', () => {
@@ -197,6 +212,141 @@ describe('UCarousel', () => {
     const count = wrapper.emitted('change')?.length ?? 0;
     await new Promise((resolve) => setTimeout(resolve, 120));
     expect(wrapper.emitted('change')?.length ?? 0).toBe(count);
+  });
+
+  it('关闭循环时可向前切换且到达末项后不再变化', async () => {
+    const wrapper = mount(UCarousel, { props: { items, loop: false } });
+    await wrapper.trigger('keydown', { key: 'ArrowRight' });
+    expect(wrapper.emitted('update:index')?.[0]).toEqual([1]);
+    expect(wrapper.emitted('change')?.[0]).toEqual([1]);
+    expect(wrapper.find('.u-carousel__track').attributes('style')).toContain('calc(-100% + 0px)');
+
+    await wrapper.trigger('keydown', { key: 'ArrowRight' });
+    await wrapper.trigger('keydown', { key: 'ArrowRight' });
+    expect(wrapper.emitted('change')).toHaveLength(2);
+    expect(wrapper.find('.u-carousel__track').attributes('style')).toContain('calc(-200% + 0px)');
+  });
+
+  it('关闭循环时边界拖动按阻尼显示且不越界切换', async () => {
+    const wrapper = mount(UCarousel, { props: { items, loop: false } });
+    firePointer(wrapper.element, 'pointerdown', 100, 100);
+    firePointer(wrapper.element, 'pointermove', 180, 100);
+    await nextTick();
+    expect(wrapper.find('.u-carousel__track').attributes('style')).toContain('28px');
+
+    firePointer(wrapper.element, 'pointerup', 180, 100);
+    await nextTick();
+    expect(wrapper.emitted('change')).toBeUndefined();
+    expect(wrapper.find('.u-carousel__track').attributes('style')).not.toContain('28px');
+  });
+
+  it('多指按下时取消拖动', async () => {
+    const wrapper = mount(UCarousel, { props: { items } });
+    firePointerWithId(wrapper.element, 'pointerdown', { x: 100, y: 100 }, 1);
+    await nextTick();
+    expect(wrapper.classes()).toContain('is-dragging');
+
+    firePointerWithId(wrapper.element, 'pointerdown', { x: 120, y: 100 }, 2);
+    await nextTick();
+    expect(wrapper.classes()).not.toContain('is-dragging');
+    firePointerWithId(wrapper.element, 'pointerup', { x: 120, y: 100 }, 2);
+    firePointerWithId(wrapper.element, 'pointerup', { x: 100, y: 100 }, 1);
+    expect(wrapper.emitted('change')).toBeUndefined();
+  });
+
+  it('拖动方向与轮播轴向不一致时取消拖动', async () => {
+    const wrapper = mount(UCarousel, { props: { items } });
+    firePointer(wrapper.element, 'pointerdown', 200, 100);
+    firePointer(wrapper.element, 'pointermove', 200, 140);
+    await nextTick();
+    expect(wrapper.classes()).not.toContain('is-dragging');
+
+    firePointer(wrapper.element, 'pointermove', 120, 100);
+    firePointer(wrapper.element, 'pointerup', 120, 100);
+    await nextTick();
+    expect(wrapper.emitted('change')).toBeUndefined();
+  });
+
+  it('pointercancel 清理拖动状态', async () => {
+    const wrapper = mount(UCarousel, { props: { items } });
+    firePointerWithId(wrapper.element, 'pointercancel', { x: 0, y: 0 }, 9);
+    firePointerWithId(wrapper.element, 'pointerdown', { x: 100, y: 100 }, 1);
+    firePointerWithId(wrapper.element, 'pointermove', { x: 20, y: 100 }, 1);
+    await nextTick();
+    expect(wrapper.classes()).toContain('is-dragging');
+
+    firePointerWithId(wrapper.element, 'pointercancel', { x: 20, y: 100 }, 1);
+    await nextTick();
+    expect(wrapper.classes()).not.toContain('is-dragging');
+    expect(wrapper.emitted('change')).toBeUndefined();
+  });
+
+  it('拖动切换后抑制一次点击', async () => {
+    const wrapper = mount(UCarousel, { props: { items } });
+    const host = document.createElement('div');
+    host.appendChild(wrapper.element);
+    const clicks = vi.fn();
+    host.addEventListener('click', clicks);
+
+    firePointer(wrapper.element, 'pointerdown', 200, 100);
+    firePointer(wrapper.element, 'pointermove', 100, 100);
+    firePointer(wrapper.element, 'pointerup', 100, 100);
+
+    wrapper.element.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(clicks).not.toHaveBeenCalled();
+    wrapper.element.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(clicks).toHaveBeenCalledTimes(1);
+    await nextTick();
+    expect(wrapper.emitted('change')?.[0]).toEqual([1]);
+  });
+
+  it('受控索引变化同步轨道位置并忽略复位期间的同步', async () => {
+    const wrapper = mount(UCarousel, { props: { items, index: 0, arrows: true } });
+    const track = wrapper.find('.u-carousel__track');
+    await wrapper.setProps({ index: 2 });
+    expect(track.attributes('style')).toContain('calc(-400% + 0px)');
+    await wrapper.setProps({ index: 0 });
+    expect(track.attributes('style')).toContain('calc(-200% + 0px)');
+    await wrapper.setProps({ index: undefined });
+    expect(track.attributes('style')).toContain('calc(-200% + 0px)');
+    wrapper.unmount();
+
+    const wrapping = mount(UCarousel, { props: { items, arrows: true } });
+    const wrappingTrack = wrapping.find('.u-carousel__track');
+    await wrapping.find('.u-carousel__arrow--prev').trigger('click');
+    const during = wrappingTrack.attributes('style');
+    expect(during).toContain('calc(-100% + 0px)');
+
+    await wrapping.setProps({ index: 2 });
+    expect(wrappingTrack.attributes('style')).toBe(during);
+    await wrappingTrack.trigger('transitionend');
+    expect(wrappingTrack.attributes('style')).toContain('calc(-400% + 0px)');
+    await vi.waitFor(() => {
+      expect(wrappingTrack.classes()).not.toContain('is-instant');
+    });
+    wrapping.unmount();
+  });
+
+  it('列表数量或循环模式变化时立即定位并支持无 requestAnimationFrame 回退', async () => {
+    const wrapper = mount(UCarousel, { props: { items, arrows: true } });
+    const track = wrapper.find('.u-carousel__track');
+    vi.stubGlobal('requestAnimationFrame', undefined);
+    try {
+      await wrapper.setProps({ items: [...items, 'd.png'] });
+      expect(track.classes()).toContain('is-instant');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    await vi.waitFor(() => {
+      expect(track.classes()).not.toContain('is-instant');
+    });
+
+    await wrapper.setProps({ loop: false });
+    expect(wrapper.findAll('.u-carousel__slide')).toHaveLength(4);
+    await vi.waitFor(() => {
+      expect(track.classes()).not.toContain('is-instant');
+    });
+    wrapper.unmount();
   });
 });
 
