@@ -12,7 +12,6 @@
 图片轮播：自动播放、循环、指示器、箭头、悬停暂停与键盘切换，尊重减少动画偏好。
 
 - 分类：数据
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-carousel](https://github.com/UiloOrg/kit-carousel)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/carousel](https://uiloorg.github.io/kit/zh-CN/components/carousel)
 
