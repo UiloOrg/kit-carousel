@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-carousel",
   "version": "1.0.0",
-  "description": "Uilo 前端数据 UCarousel 轮播",
+  "description": "UCarousel carousel component for Uilo data display",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
